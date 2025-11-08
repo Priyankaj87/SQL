@@ -1,0 +1,6 @@
+SELECT P.firstName,
+       lastName, 
+       (CASE WHEN city='' THEN NULL ELSE city ENd) city,
+       (CASE WHEN [state] ='' THEN NULL ELSE [state] END) state
+FROM Person P left join [Address] A
+    on P.personId = A.personId
